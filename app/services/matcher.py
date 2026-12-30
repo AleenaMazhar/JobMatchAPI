@@ -2,11 +2,7 @@
 import httpx
 
 from app.schemas import MatchResponse
-
-
-OLLAMA_URL = "http://localhost:11434/api/chat"
-OLLAMA_MODEL = "qwen2.5:3b"
-
+from app.config import OLLAMA_BASE_URL, OLLAMA_MODEL
 
 def analyze_job_match(job_description: str, cv_text: str) -> MatchResponse:
 
@@ -54,7 +50,7 @@ Return ONLY valid JSON in this exact structure:
 
     try:
         response = httpx.post(
-            OLLAMA_URL,
+            f"{OLLAMA_BASE_URL.rstrip('/')}/api/chat",
             json=payload,
             timeout=180.0
         )
