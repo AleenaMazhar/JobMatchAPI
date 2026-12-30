@@ -32,12 +32,12 @@ Instructions:
 
 Return ONLY valid JSON in this exact structure:
 
-{
+{{
     "matched_skills": ["skill 1", "skill 2"],
     "missing_skills": ["skill 3", "skill 4"],
     "match_summary": "Short explanation",
     "draft_email": "Professional application email"
-}
+}}
 """
 
     payload = {
